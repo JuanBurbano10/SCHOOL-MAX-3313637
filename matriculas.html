@@ -1,0 +1,755 @@
+<!DOCTYPE html><html lang="es"><head>
+<script>window.SM_PAGE="matriculas";</script>
+<script src="guard.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matrículas — School Max</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005555',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#004444',
+        'primary-active': '#003333',
+        'primary-light': '#66AAAA',
+        'primary-container': '#CCEEEE',
+        'on-primary-container': '#002020',
+        'secondary': '#083B68',
+        'on-secondary': '#FFFFFF',
+        'secondary-hover': '#062D4E',
+        'secondary-container': '#CCE2EF',
+        'on-secondary-container': '#001C38',
+        'tertiary': '#E3A140',
+        'on-tertiary': '#2A1800',
+        'tertiary-container': '#FAE1A3',
+        'on-tertiary-container': '#2A1800',
+        'surface': '#FBFBFB',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F6F6',
+        'surface-container': '#F3F3F3',
+        'surface-container-high': '#EFEFEF',
+        'on-surface': '#171D1D',
+        'on-surface-variant': '#595F60',
+        'outline': '#8C9292',
+        'outline-variant': '#DEE4E3',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Montserrat"', 'sans-serif'],
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Left Sidebar -->
+  <aside class="w-64 shrink-0 bg-surface-container-lowest border-r border-outline-variant min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center gap-gutter-sm">
+        <img src="logo.png" alt="Logo School Max" class="w-10 h-10 object-contain rounded">
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-secondary leading-tight">SCHOOL MAX</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Gestión Académica</span>
+        </div>
+      </div>
+
+      <nav class="p-gutter-md flex flex-col gap-gutter-xs" aria-label="Menú principal">
+        <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Navegación</span>
+        <a href="matriculas.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_ind</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Matrículas</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+      <a href="login.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-error hover:bg-error-container/50 transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Cerrar sesión</span>
+      </a>
+      <div class="px-gutter-md flex items-center justify-between">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">School Max 2026</span>
+        <span class="w-2 h-2 rounded-full bg-secondary"></span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Header Bar -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+      <div class="relative flex items-center w-full max-w-md">
+        <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+        <input type="search" placeholder="Buscar estudiantes, cursos o registros..." class="w-full rounded border border-outline-variant bg-surface-container-low pl-10 pr-gutter-md py-gutter-xs text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+      </div>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+          Periodo: 1P - 2026
+        </span>
+
+        <button type="button" aria-label="Notificaciones" class="relative p-2 rounded text-on-surface-variant hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-secondary absolute top-2 right-2"></span>
+        </button>
+
+        <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline-variant">
+          <div id="hdr-initials" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-label-md">JB</div>
+          <div class="flex flex-col">
+            <span id="hdr-name" class="font-label text-label-md text-on-surface">JUAN SEBASTIAN BURBANO</span>
+            <span id="hdr-role" class="font-body text-body-sm text-on-surface-variant">Administrador</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+        <main class="p-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-primary uppercase">Admisiones · Matrículas 2026</span>
+          <h1 class="font-headline text-headline-md text-on-surface">GESTIÓN DE MATRÍCULAS</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Inscribe estudiantes paso a paso, controla documentos, pagos y cupos por curso.</p>
+        </div>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Formulario oficial: MAT-2026-V1</span>
+      </section>
+
+      <section id="stats" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md" aria-label="Resumen de matrículas"></section>
+
+      <div role="tablist" aria-label="Vistas de matrículas" class="flex flex-wrap gap-gutter-xs border-b border-outline-variant">
+        <button role="tab" data-tab="nueva" class="tab-btn px-gutter-lg py-gutter-sm font-label text-label-lg border-b-2 -mb-px"><span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-[18px]">person_add</span>Nueva matrícula</span></button>
+        <button role="tab" data-tab="listado" class="tab-btn px-gutter-lg py-gutter-sm font-label text-label-lg border-b-2 -mb-px"><span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-[18px]">list_alt</span>Matrículas registradas <span id="tab-count" class="px-2 rounded-full bg-surface-container-high text-on-surface-variant text-label-sm tabular-nums">0</span></span></button>
+        <button role="tab" data-tab="cupos" class="tab-btn px-gutter-lg py-gutter-sm font-label text-label-lg border-b-2 -mb-px"><span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-[18px]">groups</span>Cupos por curso</span></button>
+      </div>
+
+      <!-- NUEVA MATRÍCULA -->
+      <section id="view-nueva" class="flex flex-col gap-gutter-md">
+        <div id="stepper" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-sm"></div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg">
+          <div id="wizard-body"></div>
+          <p id="wiz-error" role="alert" class="hidden mt-gutter-md px-gutter-md py-gutter-sm rounded bg-error-container text-on-error-container font-body text-body-md"></p>
+          <div id="wizard-nav" class="mt-gutter-lg pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md"></div>
+        </div>
+      </section>
+
+      <!-- LISTADO -->
+      <section id="view-listado" class="hidden bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+        <header class="px-gutter-lg py-gutter-md border-b border-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <h2 class="font-headline text-title-lg text-on-surface">Matrículas registradas</h2>
+            <button id="btn-csv" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container-low"><span class="material-symbols-outlined text-[18px]">content_copy</span>Copiar como CSV</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <input id="enroll-search" type="search" aria-label="Filtrar matrículas" placeholder="Buscar por nombre, documento o código..." class="min-w-[240px] flex-1 rounded border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-xs text-body-md placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+            <select id="enroll-group" aria-label="Filtrar por curso" class="rounded border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-xs text-body-md focus:border-primary focus:ring-1 focus:ring-primary"></select>
+            <div id="status-chips" class="flex flex-wrap gap-gutter-xs"></div>
+          </div>
+        </header>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr class="text-on-surface-variant uppercase font-label text-label-md">
+                <th scope="col" class="px-gutter-md py-gutter-sm">Código</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm">Estudiante</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm">Curso</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm">Acudiente</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm">Documentos</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm">Pago</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm">Estado</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="enroll-tbody" class="divide-y divide-outline-variant"></tbody>
+          </table>
+        </div>
+        <footer id="pager" class="px-gutter-lg py-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm font-body text-body-sm text-on-surface-variant"></footer>
+      </section>
+
+      <!-- CUPOS -->
+      <section id="view-cupos" class="hidden flex flex-col gap-gutter-md">
+        <div id="cupos-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Ficha de matrícula (panel lateral) -->
+  <div id="drawer-wrap" class="hidden fixed inset-0 z-40">
+    <div id="drawer-backdrop" class="absolute inset-0 bg-on-surface/40"></div>
+    <aside role="dialog" aria-modal="true" aria-label="Ficha de matrícula" class="absolute right-0 top-0 h-full w-full max-w-xl bg-surface-container-lowest shadow-xl flex flex-col">
+      <header id="dr-head" class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-start justify-between gap-gutter-md"></header>
+      <div id="dr-body" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-lg"></div>
+      <p id="dr-error" role="alert" class="hidden mx-gutter-lg mb-gutter-sm px-gutter-md py-gutter-sm rounded bg-error-container text-on-error-container font-body text-body-md"></p>
+      <footer id="dr-foot" class="px-gutter-lg py-gutter-md border-t border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-gutter-sm"></footer>
+    </aside>
+  </div>
+
+  <script>
+(function () {
+  'use strict';
+  var KEY = 'schoolmax_store_v1';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var money = function (n) { return '$ ' + Number(n || 0).toLocaleString('es-CO'); };
+  function now() { var d = new Date(), p = function (x) { return String(x).padStart(2, '0'); }; return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  function readStore() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+  function writeStore(patch) { try { var s = readStore(); for (var k in patch) s[k] = patch[k]; localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+
+  /* ---------- Catálogos ---------- */
+  var DOCS = [
+    ['regCivil', 'Registro civil o tarjeta de identidad'],
+    ['boletin', 'Boletín del año anterior'],
+    ['eps', 'Certificado de afiliación a EPS'],
+    ['fotos', 'Fotos 3x4 (2 unidades)'],
+    ['pazSalvo', 'Paz y salvo del colegio anterior']
+  ];
+  var GROUPS = [
+    { id: '6A', name: '6° Grado - Grupo A', jornada: 'Única', aula: 'A-101', director: 'Prof. Marta Gil', cap: 35, base: 28 },
+    { id: '7A', name: '7° Grado - Grupo A', jornada: 'Mañana', aula: 'A-204', director: 'Prof. Hernán Suárez', cap: 35, base: 29 },
+    { id: '8A', name: '8° Grado - Grupo A', jornada: 'Mañana', aula: 'B-102', director: 'Prof. Carlos Ruiz', cap: 35, base: 31 },
+    { id: '9B', name: '9° Grado - Grupo B', jornada: 'Mañana', aula: 'C-301', director: 'Prof. Sandra Restrepo', cap: 30, base: 28 },
+    { id: '10A', name: '10° Grado - Grupo A', jornada: 'Mañana', aula: 'A-201', director: 'Prof. Ramiro Silva', cap: 35, base: 30 },
+    { id: '11A', name: '11° Grado - Grupo A', jornada: 'Mañana', aula: 'B-105', director: 'Prof. Fernando Celis', cap: 32, base: 29 },
+    { id: '11B', name: '11° Grado - Grupo B', jornada: 'Tarde', aula: 'D-102', director: 'Prof. Laura Quintero', cap: 32, base: 32 }
+  ];
+  var PREV_GRADES = ['Ninguno (ingreso nuevo)', 'Transición', '1° Grado', '2° Grado', '3° Grado', '4° Grado', '5° Grado', '6° Grado', '7° Grado', '8° Grado', '9° Grado', '10° Grado'];
+  var SEED_STUDENTS = [
+    { id: 'EST-2025-089', nombre: 'Juan Camilo Pérez', tipoDoc: 'TI', doc: '1023456789', nac: '2010-03-14', prevGrade: '9° Grado', prevState: 'Promovido', inst: 'Colegio San Mateo', acu: { nombre: 'Martha Lucía Pérez', par: 'Madre', tel: '3105551234', mail: 'martha.perez@correo.co' } },
+    { id: 'EST-2025-101', nombre: 'Sofía Valentina Morales', tipoDoc: 'TI', doc: '1099834521', nac: '2011-07-02', prevGrade: '9° Grado', prevState: 'Promovido', inst: 'School Max', acu: { nombre: 'Andrea Morales', par: 'Madre', tel: '3115550101', mail: 'andrea.morales@correo.co' } },
+    { id: 'EST-2025-112', nombre: 'Isaías Daniel Reyes', tipoDoc: 'RC', doc: '1104556677', nac: '2014-11-21', prevGrade: '5° Grado', prevState: 'Promovido', inst: 'Escuela Los Pinos', acu: { nombre: 'Daniel Reyes', par: 'Padre', tel: '3125550112', mail: 'daniel.reyes@correo.co' } },
+    { id: 'EST-2025-120', nombre: 'Andrés Valenzuela', tipoDoc: 'TI', doc: '1010223344', nac: '2010-01-30', prevGrade: '9° Grado', prevState: 'Promovido', inst: 'School Max', acu: { nombre: 'Luis Valenzuela', par: 'Padre', tel: '3135550120', mail: 'luis.valenzuela@correo.co' } },
+    { id: 'EST-2025-133', nombre: 'Camila Osorio', tipoDoc: 'TI', doc: '1013667788', nac: '2011-05-09', prevGrade: '8° Grado', prevState: 'Promovido', inst: 'School Max', acu: { nombre: 'Claudia Osorio', par: 'Madre', tel: '3145550133', mail: 'claudia.osorio@correo.co' } },
+    { id: 'EST-2025-147', nombre: 'Diego Cárdenas', tipoDoc: 'CC', doc: '1002998877', nac: '2008-09-17', prevGrade: '10° Grado', prevState: 'Promovido', inst: 'School Max', acu: { nombre: 'Patricia Cárdenas', par: 'Madre', tel: '3155550147', mail: 'patricia.cardenas@correo.co' } },
+    { id: 'EST-2025-158', nombre: 'Mariana Rojas Vela', tipoDoc: 'RC', doc: '1109001122', nac: '2014-02-12', prevGrade: 'Ninguno (ingreso nuevo)', prevState: 'Nuevo', inst: '—', acu: { nombre: 'Jorge Rojas', par: 'Padre', tel: '3165550158', mail: 'jorge.rojas@correo.co' } },
+    { id: 'EST-2025-164', nombre: 'Valeria Quintero', tipoDoc: 'TI', doc: '1015332211', nac: '2012-12-03', prevGrade: '6° Grado', prevState: 'Promovido', inst: 'Colegio Nueva Granada', acu: { nombre: 'Laura Quintero', par: 'Tía', tel: '3175550164', mail: 'laura.q@correo.co' } },
+    { id: 'EST-2025-171', nombre: 'Samuel Ortiz', tipoDoc: 'TI', doc: '1018445566', nac: '2011-08-25', prevGrade: '7° Grado', prevState: 'Promovido', inst: 'School Max', acu: { nombre: 'Esperanza Ortiz', par: 'Madre', tel: '3185550171', mail: 'esperanza.ortiz@correo.co' } },
+    { id: 'EST-2025-185', nombre: 'Santiago Beltrán', tipoDoc: 'TI', doc: '1020778899', nac: '2009-06-18', prevGrade: '10° Grado', prevState: 'Repitente', inst: 'School Max', acu: { nombre: 'Ricardo Beltrán', par: 'Padre', tel: '3195550185', mail: 'ricardo.beltran@correo.co' } }
+  ];
+  function allDocs(miss) { var o = {}; DOCS.forEach(function (d) { o[d[0]] = miss.indexOf(d[0]) < 0; }); return o; }
+  function seedEnrollment(n, sid, group, miss, pagoEstado, fecha) {
+    var s = SEED_STUDENTS.filter(function (x) { return x.id === sid; })[0];
+    return { code: 'MAT-2026-' + String(n).padStart(3, '0'), studentId: sid, student: s.nombre, doc: s.doc, docType: s.tipoDoc, course: group, guardian: s.acu.nombre, parentesco: s.acu.par, phone: s.acu.tel, email: s.acu.mail,
+      prevGrade: s.prevGrade, prevState: s.prevState, docs: allDocs(miss), pago: { valor: 250000, metodo: 'Transferencia', estado: pagoEstado }, obs: '', fecha: fecha,
+      history: [{ t: fecha + ' 08:30', text: 'Matrícula creada' }] };
+  }
+  var SEED_ENROLL = [
+    seedEnrollment(1, 'EST-2025-101', '10° Grado - Grupo A', [], 'Pagado', '12/11/2026'),
+    seedEnrollment(2, 'EST-2025-112', '6° Grado - Grupo A', [], 'Pagado', '13/11/2026'),
+    seedEnrollment(3, 'EST-2025-120', '10° Grado - Grupo A', [], 'Pagado', '16/11/2026'),
+    seedEnrollment(4, 'EST-2025-133', '9° Grado - Grupo B', ['eps', 'pazSalvo'], 'Pendiente', '18/11/2026'),
+    seedEnrollment(5, 'EST-2025-147', '11° Grado - Grupo A', [], 'Pagado', '19/11/2026'),
+    seedEnrollment(6, 'EST-2025-158', '6° Grado - Grupo A', ['boletin', 'pazSalvo'], 'Pendiente', '23/11/2026'),
+    seedEnrollment(7, 'EST-2025-164', '7° Grado - Grupo A', [], 'Pagado', '24/11/2026'),
+    seedEnrollment(8, 'EST-2025-171', '8° Grado - Grupo A', ['fotos'], 'Pagado', '26/11/2026')
+  ];
+
+  /* ---------- Estado ---------- */
+  var store = readStore();
+  var students = Array.isArray(store.students) && store.students.length ? store.students : SEED_STUDENTS.slice();
+  var enrollments = (Array.isArray(store.enrollments) && store.enrollments.length ? store.enrollments : SEED_ENROLL).map(normalize);
+  // Estudiantes creados en el módulo Usuarios
+  (Array.isArray(store.users) ? store.users : []).filter(function (u) { return u.role === 'Estudiante'; }).forEach(function (u) {
+    if (!students.some(function (s) { return s.nombre.toLowerCase() === u.name.toLowerCase(); })) {
+      students.push({ id: 'EST-USR-' + u.id, nombre: u.name, tipoDoc: 'TI', doc: '', nac: '', prevGrade: 'Ninguno (ingreso nuevo)', prevState: 'Nuevo', inst: '—', acu: { nombre: '', par: 'Madre', tel: '', mail: '' } });
+    }
+  });
+  persist();
+
+  function normalize(e) {
+    e.docs = e.docs || allDocs([]);
+    e.pago = e.pago || { valor: 250000, metodo: 'Transferencia', estado: e.status === 'Legalizada' ? 'Pagado' : 'Pendiente' };
+    e.history = e.history || [{ t: e.fecha || now(), text: 'Matrícula creada' }];
+    e.fecha = e.fecha || now().split(' ')[0];
+    e.guardian = e.guardian || ''; e.parentesco = e.parentesco || 'Madre'; e.phone = e.phone || ''; e.email = e.email || '';
+    e.obs = e.obs || ''; e.doc = e.doc || ''; e.docType = e.docType || '';
+    if (!e.studentId) { var m = students.filter(function (s) { return s.nombre.toLowerCase() === String(e.student).toLowerCase(); })[0]; e.studentId = m ? m.id : null; }
+    e.status = calcStatus(e);
+    return e;
+  }
+  function calcStatus(e) {
+    if (e.status === 'Anulada') return 'Anulada';
+    return docsDone(e) === DOCS.length && e.pago.estado === 'Pagado' ? 'Legalizada' : 'Pendiente';
+  }
+  function docsDone(e) { return DOCS.filter(function (d) { return e.docs[d[0]]; }).length; }
+  function persist() { writeStore({ enrollments: enrollments, students: students }); }
+  function groupByName(n) { return GROUPS.filter(function (g) { return g.name === n; })[0]; }
+  function occupied(g) { return g.base + enrollments.filter(function (e) { return e.course === g.name && e.status !== 'Anulada'; }).length; }
+  function free(g) { return g.cap - occupied(g); }
+  function activeOf(studentId, doc) {
+    return enrollments.filter(function (e) { return e.status !== 'Anulada' && ((studentId && e.studentId === studentId) || (doc && e.doc && e.doc === doc)); })[0];
+  }
+  function nextCode() {
+    var max = 0; enrollments.forEach(function (e) { var n = parseInt(String(e.code).split('-').pop(), 10); if (n > max) max = n; });
+    return 'MAT-2026-' + String(max + 1).padStart(3, '0');
+  }
+  var STATUS_CLS = { 'Legalizada': 'bg-success-container text-on-success-container', 'Pendiente': 'bg-warning-container text-on-warning-container', 'Anulada': 'bg-error-container text-on-error-container' };
+  var chip = function (st) { return '<span class="inline-flex px-gutter-sm py-gutter-xs rounded-full font-label text-label-md ' + STATUS_CLS[st] + '">' + esc(st) + '</span>'; };
+  var inputCls = 'w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary';
+  function field(id, label, val, opts) {
+    opts = opts || {};
+    return '<label class="flex flex-col gap-gutter-xs ' + (opts.span || '') + '"><span class="font-label text-label-md text-on-surface">' + label + '</span>' +
+      '<input id="' + id + '" type="' + (opts.type || 'text') + '" value="' + esc(val) + '" ' + (opts.ph ? 'placeholder="' + esc(opts.ph) + '"' : '') + ' class="' + inputCls + '"></label>';
+  }
+  function select(id, label, options, val, span) {
+    return '<label class="flex flex-col gap-gutter-xs ' + (span || '') + '"><span class="font-label text-label-md text-on-surface">' + label + '</span><select id="' + id + '" class="' + inputCls + '">' +
+      options.map(function (o) { return '<option value="' + esc(o) + '"' + (o === val ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select></label>';
+  }
+  function copyText(text) {
+    return new Promise(function (res) {
+      function fallback() { try { var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); var ok = document.execCommand('copy'); t.remove(); res(ok); } catch (e) { res(false); } }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { res(true); }, fallback); else fallback();
+    });
+  }
+
+  /* ---------- Cabecera: usuario y modo bloqueo ---------- */
+  (function header() {
+    var s = window.SM && SM.session();
+    if (s && s.name) { $('hdr-name').textContent = s.name; $('hdr-initials').textContent = (s.initials || s.name.slice(0, 2)).toUpperCase(); $('hdr-role').textContent = s.role || 'Administrador'; }
+    var box = $('lock-chip'); if (!box || !window.SM || !SM.cfg.lockEnabled) return;
+    if (SM.lockEnabled()) {
+      box.innerHTML = '<button type="button" id="btn-unlock" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md hover:brightness-95" title="Solo Matrículas está disponible"><span class="material-symbols-outlined text-[16px]">lock</span>Modo bloqueo activo</button>';
+      $('btn-unlock').addEventListener('click', function () { $('pin-input').value = ''; $('pin-error').classList.add('hidden'); $('pin-dialog').showModal(); $('pin-input').focus(); });
+    } else {
+      box.innerHTML = '<button type="button" id="btn-relock" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md hover:brightness-95"><span class="material-symbols-outlined text-[16px]">lock_open</span>Modo administrador · Bloquear</button>';
+      $('btn-relock').addEventListener('click', function () { SM.relock(); location.reload(); });
+    }
+    $('pin-form').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (SM.unlock($('pin-input').value)) { location.reload(); } else { $('pin-error').classList.remove('hidden'); }
+    });
+    $('pin-close').addEventListener('click', function () { $('pin-dialog').close(); });
+    $('pin-cancel').addEventListener('click', function () { $('pin-dialog').close(); });
+  })();
+
+  /* ---------- Resumen ---------- */
+  function renderStats() {
+    var act = enrollments.filter(function (e) { return e.status !== 'Anulada'; });
+    var leg = enrollments.filter(function (e) { return e.status === 'Legalizada'; }).length;
+    var pen = enrollments.filter(function (e) { return e.status === 'Pendiente'; }).length;
+    var cupos = GROUPS.reduce(function (a, g) { return a + Math.max(0, free(g)); }, 0);
+    var items = [
+      ['assignment_ind', 'Matrículas activas', act.length, 'text-primary', 'bg-primary-container'],
+      ['verified', 'Legalizadas', leg, 'text-success', 'bg-success-container'],
+      ['hourglass_top', 'Pendientes', pen, 'text-warning', 'bg-warning-container'],
+      ['event_seat', 'Cupos disponibles', cupos, 'text-secondary', 'bg-secondary-container']
+    ];
+    $('stats').innerHTML = items.map(function (i) {
+      return '<div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md"><span class="w-10 h-10 rounded ' + i[4] + ' ' + i[3] + ' flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[22px]">' + i[0] + '</span></span><div class="flex flex-col"><span class="font-headline text-headline-md text-on-surface tabular-nums leading-none">' + i[2] + '</span><span class="font-body text-body-sm text-on-surface-variant mt-1">' + i[1] + '</span></div></div>';
+    }).join('');
+    $('tab-count').textContent = enrollments.length;
+  }
+
+  /* ---------- Pestañas ---------- */
+  var tab = 'nueva';
+  function setTab(t) {
+    tab = t;
+    ['nueva', 'listado', 'cupos'].forEach(function (n) { $('view-' + n).classList.toggle('hidden', n !== t); });
+    document.querySelectorAll('.tab-btn').forEach(function (b) {
+      var on = b.dataset.tab === t; b.setAttribute('aria-selected', on);
+      b.className = 'tab-btn px-gutter-lg py-gutter-sm font-label text-label-lg border-b-2 -mb-px transition-colors ' + (on ? 'border-primary text-primary' : 'border-transparent text-on-surface-variant hover:text-on-surface');
+    });
+    if (t === 'listado') renderList(); if (t === 'cupos') renderCupos();
+  }
+  document.querySelectorAll('.tab-btn').forEach(function (b) { b.addEventListener('click', function () { setTab(b.dataset.tab); }); });
+
+  /* ---------- Asistente de nueva matrícula ---------- */
+  var W;
+  function resetWizard(group) { W = { step: 1, student: null, isNew: false, acu: null, docs: allDocs(DOCS.map(function (d) { return d[0]; })), obs: '', group: group || null, pago: { valor: 250000, metodo: 'Transferencia', estado: 'Pendiente' }, accept: false, done: null }; DOCS.forEach(function (d) { W.docs[d[0]] = false; }); }
+  resetWizard();
+  var STEPS = ['Buscar estudiante', 'Datos previos y acudiente', 'Seleccionar curso', 'Confirmar y guardar'];
+
+  function renderStepper() {
+    $('stepper').innerHTML = STEPS.map(function (t, i) {
+      var n = i + 1, done = W.done || n < W.step, active = !W.done && n === W.step;
+      var cls = active ? 'bg-primary text-on-primary' : done ? 'bg-primary-container text-on-primary-container' : 'border border-outline-variant bg-surface-container-low text-on-surface';
+      var circle = active ? 'bg-surface-container-lowest text-primary' : done ? 'bg-primary text-on-primary' : 'bg-surface-container-high text-on-surface-variant';
+      var tag = (done && !W.done) ? 'button type="button" data-act="goto" data-step="' + n + '"' : 'div';
+      return '<' + tag + ' class="p-gutter-md rounded flex items-center gap-gutter-sm text-left ' + cls + '"><span class="w-7 h-7 rounded-full ' + circle + ' flex items-center justify-center font-headline text-label-md shrink-0">' + (done ? '<span class="material-symbols-outlined text-[16px]">check</span>' : '0' + n) + '</span><span class="flex flex-col"><span class="font-label text-label-sm uppercase opacity-80">Paso ' + n + '</span><span class="font-title text-title-sm">' + t + '</span></span></' + tag.split(' ')[0] + '>';
+    }).join('');
+  }
+  function showErr(msg) { var p = $('wiz-error'); if (!msg) { p.classList.add('hidden'); return; } p.textContent = msg; p.classList.remove('hidden'); }
+
+  function renderWizard() {
+    renderStepper(); showErr('');
+    var body = $('wizard-body'), nav = $('wizard-nav');
+    if (W.done) { body.innerHTML = receiptView(W.done); nav.innerHTML = '<button type="button" data-act="copy-receipt" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-lg hover:bg-surface-container-low"><span class="material-symbols-outlined text-[18px]">content_copy</span>Copiar comprobante</button><div class="flex gap-gutter-sm"><button type="button" data-act="go-list" class="px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-lg hover:bg-surface-container-low">Ver en el listado</button><button type="button" data-act="restart" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover">Nueva matrícula</button></div>'; return; }
+    body.innerHTML = [step1, step2, step3, step4][W.step - 1]();
+    var back = W.step > 1 ? '<button type="button" data-act="back" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-lg hover:bg-surface-container-low"><span class="material-symbols-outlined text-[18px]">arrow_back</span>Atrás</button>' : '<span></span>';
+    var fwd = W.step < 4 ? '<button type="button" data-act="next" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover">Continuar<span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>' : '<button type="button" data-act="save" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[40px] rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover"><span class="material-symbols-outlined text-[18px]">check_circle</span>GUARDAR MATRÍCULA</button>';
+    nav.innerHTML = back + fwd;
+    if (W.step === 1) fillResults();
+    if (W.step === 4) updateOutcome();
+  }
+
+  /* Paso 1 */
+  function step1() {
+    var sel = W.student && !W.isNew ? '<div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container"><span class="material-symbols-outlined">person_check</span><span class="font-title text-title-sm">Seleccionado: ' + esc(W.student.nombre) + ' · ' + esc(W.student.id) + '</span></div>' : '';
+    return '<div class="flex flex-col gap-gutter-md">' +
+      '<div><h2 class="font-headline text-title-lg text-on-surface">1. Buscar estudiante</h2><p class="font-body text-body-md text-on-surface-variant">Busca por nombre, número de documento o código. Si es un estudiante nuevo, regístralo aquí.</p></div>' +
+      '<div class="flex flex-wrap items-end gap-gutter-md"><label class="flex-1 min-w-[240px] flex flex-col gap-gutter-xs"><span class="font-label text-label-md">Estudiante o documento *</span><div class="relative"><span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span><input id="stu-search" type="search" autocomplete="off" placeholder="Ej. Juan Camilo Pérez o 1023456789" class="' + inputCls + ' pl-10"></div></label>' +
+      '<button type="button" data-act="toggle-new" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-lg hover:bg-surface-container-low"><span class="material-symbols-outlined text-[18px]">person_add</span>' + (W.isNew ? 'Buscar en el directorio' : 'Registrar estudiante nuevo') + '</button></div>' +
+      sel + (W.isNew ? newStudentForm() : '<div id="stu-results" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm"></div>') + '</div>';
+  }
+  function newStudentForm() {
+    var n = W.student || {};
+    return '<div class="rounded border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md"><span class="font-title text-title-sm text-on-surface">Datos del estudiante nuevo</span><div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">' +
+      field('ns-nombre', 'Nombres y apellidos *', n.nombre || '', { span: 'md:col-span-2', ph: 'Ej. Laura Daniela Gómez Ríos' }) +
+      select('ns-tipo', 'Tipo de documento *', ['RC', 'TI', 'CC', 'PPT', 'Otro'], n.tipoDoc || 'TI') + field('ns-doc', 'Número de documento *', n.doc || '') +
+      field('ns-nac', 'Fecha de nacimiento *', n.nac || '', { type: 'date' }) + select('ns-prev', 'Último grado cursado *', PREV_GRADES, n.prevGrade || PREV_GRADES[0]) +
+      select('ns-estado', 'Estado académico previo *', ['Nuevo', 'Promovido', 'Repitente'], n.prevState || 'Nuevo') + field('ns-inst', 'Institución anterior', n.inst && n.inst !== '—' ? n.inst : '') +
+      '</div></div>';
+  }
+  function fillResults() {
+    var box = $('stu-results'); if (!box) return;
+    var q = ($('stu-search').value || '').trim().toLowerCase();
+    var list = students.filter(function (s) { return !q || s.nombre.toLowerCase().indexOf(q) >= 0 || (s.doc || '').indexOf(q) >= 0 || s.id.toLowerCase().indexOf(q) >= 0; }).slice(0, 8);
+    box.innerHTML = list.length ? list.map(function (s) {
+      var act = activeOf(s.id, s.doc), on = W.student && W.student.id === s.id;
+      return '<button type="button" data-act="pick-student" data-id="' + esc(s.id) + '" class="text-left p-gutter-md rounded border ' + (on ? 'border-primary bg-primary-container/40' : 'border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low') + ' flex items-start justify-between gap-gutter-sm"><span class="flex flex-col"><span class="font-title text-title-sm text-on-surface">' + esc(s.nombre) + '</span><span class="font-body text-body-sm text-on-surface-variant tabular-nums">' + esc(s.tipoDoc) + ' ' + esc(s.doc || 's/n') + ' · ' + esc(s.id) + '</span><span class="font-body text-body-sm text-on-surface-variant">Último grado: ' + esc(s.prevGrade) + '</span></span>' +
+        (act ? '<span class="px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">Ya matriculado</span>' : '<span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm shrink-0">' + esc(s.prevState) + '</span>') + '</button>';
+    }).join('') : '<div class="md:col-span-2 p-gutter-lg rounded border border-dashed border-outline-variant text-center font-body text-body-md text-on-surface-variant">No encontramos estudiantes con esa búsqueda. Usa «Registrar estudiante nuevo» para crearlo.</div>';
+  }
+
+  /* Paso 2 */
+  function step2() {
+    var s = W.student, a = W.acu || s.acu || { nombre: '', par: 'Madre', tel: '', mail: '' };
+    var act = activeOf(s.id, s.doc);
+    var warn = act ? '<div class="flex items-start gap-gutter-sm p-gutter-md rounded bg-warning-container text-on-warning-container"><span class="material-symbols-outlined">warning</span><span class="font-body text-body-md">Este estudiante ya tiene la matrícula <strong>' + esc(act.code) + '</strong> vigente en ' + esc(act.course) + '. Para cambiarla, anúlala desde el listado.</span></div>' : '';
+    var info = [['Código', s.id], ['Documento', s.tipoDoc + ' ' + (s.doc || 's/n')], ['Nacimiento', s.nac ? s.nac.split('-').reverse().join('/') : '—'], ['Último grado', s.prevGrade], ['Estado previo', s.prevState], ['Institución anterior', s.inst || '—']];
+    return '<div class="flex flex-col gap-gutter-lg"><div><h2 class="font-headline text-title-lg text-on-surface">2. Datos previos y acudiente</h2><p class="font-body text-body-md text-on-surface-variant">Revisa la información del estudiante y completa los datos del acudiente y los documentos entregados.</p></div>' + warn +
+      '<div class="rounded border border-outline-variant bg-surface-container-low p-gutter-lg"><div class="flex items-center gap-gutter-sm mb-gutter-md"><span class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline">' + esc(s.nombre.split(' ').slice(0, 2).map(function (x) { return x[0]; }).join('')) + '</span><span class="font-title text-title-md text-on-surface">' + esc(s.nombre) + '</span></div><dl class="grid grid-cols-2 lg:grid-cols-3 gap-gutter-md">' +
+      info.map(function (i) { return '<div><dt class="font-label text-label-sm text-on-surface-variant uppercase">' + i[0] + '</dt><dd class="font-body text-body-md text-on-surface tabular-nums">' + esc(i[1]) + '</dd></div>'; }).join('') + '</dl></div>' +
+      '<div><h3 class="font-title text-title-md text-on-surface mb-gutter-sm">Acudiente responsable</h3><div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">' +
+      field('ac-nombre', 'Nombre completo *', a.nombre) + select('ac-par', 'Parentesco *', ['Madre', 'Padre', 'Abuelo(a)', 'Tío(a)', 'Tutor legal'], a.par) +
+      field('ac-tel', 'Teléfono de contacto *', a.tel, { type: 'tel', ph: '3001234567' }) + field('ac-mail', 'Correo electrónico', a.mail, { type: 'email' }) + '</div></div>' +
+      '<div><h3 class="font-title text-title-md text-on-surface mb-gutter-sm">Documentos entregados</h3><div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">' +
+      DOCS.map(function (d) { return '<label class="flex items-center gap-gutter-sm p-gutter-sm rounded border border-outline-variant bg-surface-container-lowest cursor-pointer hover:bg-surface-container-low"><input type="checkbox" id="doc-' + d[0] + '" ' + (W.docs[d[0]] ? 'checked' : '') + ' class="rounded border-outline text-primary focus:ring-primary"><span class="font-body text-body-md text-on-surface">' + d[1] + '</span></label>'; }).join('') + '</div>' +
+      '<p class="mt-gutter-xs font-body text-body-sm text-on-surface-variant">Si falta algún documento, la matrícula queda como Pendiente hasta completarlo.</p></div>' +
+      '<label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md">Observaciones</span><textarea id="obs" rows="2" class="' + inputCls + '" placeholder="Ej. Requiere ruta escolar, alergia reportada en coordinación...">' + esc(W.obs) + '</textarea></label></div>';
+  }
+
+  /* Paso 3 */
+  function suggestedGrade() {
+    var s = W.student; if (!s || s.prevState === 'Nuevo') return null;
+    var m = String(s.prevGrade).match(/(\d+)°/); if (!m) return null;
+    return s.prevState === 'Repitente' ? +m[1] : +m[1] + 1;
+  }
+  function step3() {
+    var sg = suggestedGrade();
+    return '<div class="flex flex-col gap-gutter-md"><div><h2 class="font-headline text-title-lg text-on-surface">3. Seleccionar curso</h2><p class="font-body text-body-md text-on-surface-variant">' + (sg ? 'Según el estado previo (' + esc(W.student.prevState) + '), el grado sugerido es <strong>' + sg + '°</strong>.' : 'Elige el curso y la jornada para el estudiante.') + '</p></div>' +
+      '<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md">' + GROUPS.map(function (g) {
+        var f = free(g), full = f <= 0, on = W.group === g.name, pct = Math.min(100, Math.round(occupied(g) / g.cap * 100));
+        var bar = full ? 'bg-error' : pct >= 90 ? 'bg-warning' : 'bg-primary';
+        return '<button type="button" ' + (full ? 'disabled' : 'data-act="pick-group" data-name="' + esc(g.name) + '"') + ' class="text-left p-gutter-md rounded border-2 flex flex-col gap-gutter-sm ' + (on ? 'border-primary bg-primary-container/40' : 'border-outline-variant bg-surface-container-lowest') + (full ? ' opacity-60 cursor-not-allowed' : ' hover:border-primary-light') + '">' +
+          '<span class="flex items-start justify-between gap-gutter-sm"><span class="font-headline text-title-md text-on-surface">' + esc(g.name) + '</span>' + (sg && g.name.indexOf(sg + '°') === 0 && !full ? '<span class="px-gutter-sm py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm shrink-0">Sugerido</span>' : '') + '</span>' +
+          '<span class="font-body text-body-sm text-on-surface-variant flex flex-col gap-0.5"><span>Jornada ' + esc(g.jornada) + ' · Aula ' + esc(g.aula) + '</span><span>Director: ' + esc(g.director) + '</span></span>' +
+          '<span class="flex flex-col gap-1"><span class="h-2 rounded-full bg-surface-container-high overflow-hidden"><span class="block h-full ' + bar + '" style="width:' + pct + '%"></span></span><span class="font-label text-label-md tabular-nums ' + (full ? 'text-error' : 'text-on-surface-variant') + '">' + (full ? 'Sin cupos · ' + occupied(g) + ' / ' + g.cap : f + ' cupos libres · ' + occupied(g) + ' / ' + g.cap) + '</span></span></button>';
+      }).join('') + '</div></div>';
+  }
+
+  /* Paso 4 */
+  function step4() {
+    var s = W.student, a = W.acu, g = groupByName(W.group);
+    var rows = [['Estudiante', s.nombre], ['Documento', s.tipoDoc + ' ' + (s.doc || 's/n')], ['Curso', g.name + ' · ' + g.jornada], ['Acudiente', a.nombre + ' (' + a.par + ')'], ['Contacto', a.tel + (a.mail ? ' · ' + a.mail : '')], ['Documentos', DOCS.filter(function (d) { return W.docs[d[0]]; }).length + ' de ' + DOCS.length + ' entregados']];
+    return '<div class="flex flex-col gap-gutter-lg"><div><h2 class="font-headline text-title-lg text-on-surface">4. Confirmar y guardar</h2><p class="font-body text-body-md text-on-surface-variant">Verifica el resumen y registra el pago de los derechos de matrícula.</p></div>' +
+      '<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg"><dl class="rounded border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm">' + rows.map(function (r) { return '<div class="flex justify-between gap-gutter-md border-b border-outline-variant pb-gutter-xs last:border-0"><dt class="font-body text-body-md text-on-surface-variant">' + r[0] + '</dt><dd class="font-title text-title-sm text-on-surface text-right">' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
+      '<div class="rounded border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md"><span class="font-title text-title-md text-on-surface">Derechos de matrícula</span>' +
+      field('pg-valor', 'Valor (COP)', W.pago.valor, { type: 'number' }) + select('pg-metodo', 'Método de pago', ['Transferencia', 'Efectivo', 'PSE', 'Tarjeta'], W.pago.metodo) + select('pg-estado', 'Estado del pago', ['Pendiente', 'Pagado'], W.pago.estado) + '</div></div>' +
+      '<div id="outcome"></div>' +
+      '<label class="flex items-start gap-gutter-sm cursor-pointer"><input type="checkbox" id="accept" ' + (W.accept ? 'checked' : '') + ' class="mt-1 rounded border-outline text-primary focus:ring-primary"><span class="font-body text-body-md text-on-surface">El acudiente declara que la información es veraz y acepta el manual de convivencia y el contrato de servicios educativos 2026.</span></label></div>';
+  }
+  function missingOf(docs, pagoEstado) {
+    var m = DOCS.filter(function (d) { return !docs[d[0]]; }).map(function (d) { return d[1]; });
+    if (pagoEstado !== 'Pagado') m.push('Pago de matrícula'); return m;
+  }
+  function updateOutcome() {
+    var box = $('outcome'); if (!box) return;
+    var m = missingOf(W.docs, $('pg-estado') ? $('pg-estado').value : W.pago.estado);
+    box.innerHTML = m.length ? '<div class="flex items-start gap-gutter-sm p-gutter-md rounded bg-warning-container text-on-warning-container"><span class="material-symbols-outlined">hourglass_top</span><span class="font-body text-body-md">Quedará como <strong>Pendiente</strong>. Falta: ' + esc(m.join(', ')) + '.</span></div>' : '<div class="flex items-start gap-gutter-sm p-gutter-md rounded bg-success-container text-on-success-container"><span class="material-symbols-outlined">verified</span><span class="font-body text-body-md">Quedará como <strong>Legalizada</strong>: documentos completos y pago registrado.</span></div>';
+  }
+
+  /* Captura y validación por paso */
+  function val(id) { var el = $(id); return el ? el.value.trim() : ''; }
+  function capture(step) {
+    if (step === 1) {
+      if (W.isNew) {
+        var n = { id: W.student && W.student.id && W.student.id.indexOf('EST-NEW') === 0 ? W.student.id : 'EST-NEW-' + Date.now().toString().slice(-6), nombre: val('ns-nombre'), tipoDoc: val('ns-tipo'), doc: val('ns-doc'), nac: val('ns-nac'), prevGrade: val('ns-prev'), prevState: val('ns-estado'), inst: val('ns-inst') || '—', acu: { nombre: '', par: 'Madre', tel: '', mail: '' } };
+        if (!n.nombre || n.nombre.split(' ').length < 2) return 'Escribe los nombres y apellidos del estudiante.';
+        if (!/^\d{5,12}$/.test(n.doc)) return 'El número de documento debe tener entre 5 y 12 dígitos, sin puntos ni espacios.';
+        if (!n.nac) return 'Selecciona la fecha de nacimiento.';
+        if (students.some(function (s) { return s.doc === n.doc; })) return 'Ya existe un estudiante con ese documento. Búscalo en el directorio.';
+        if (n.prevGrade.indexOf('Ninguno') === 0 && n.prevState !== 'Nuevo') n.prevState = 'Nuevo';
+        W.student = n; W.acu = null;
+      }
+      if (!W.student) return 'Selecciona un estudiante de la lista o registra uno nuevo.';
+      var act = activeOf(W.student.id, W.student.doc);
+      if (act) return W.student.nombre + ' ya tiene la matrícula ' + act.code + ' vigente en ' + act.course + '. Anúlala desde el listado si necesitas cambiarla.';
+    }
+    if (step === 2) {
+      var a = { nombre: val('ac-nombre'), par: val('ac-par'), tel: val('ac-tel'), mail: val('ac-mail') };
+      W.acu = a; DOCS.forEach(function (d) { W.docs[d[0]] = $('doc-' + d[0]).checked; }); W.obs = val('obs');
+      if (a.nombre.split(' ').length < 2) return 'Escribe el nombre completo del acudiente.';
+      if (!/^\d{7,10}$/.test(a.tel.replace(/\s/g, ''))) return 'El teléfono debe tener entre 7 y 10 dígitos. Ejemplo: 3001234567.';
+      if (a.mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a.mail)) return 'El correo no es válido. Ejemplo: nombre@correo.co.';
+    }
+    if (step === 3) { if (!W.group) return 'Selecciona un curso con cupos disponibles.'; if (free(groupByName(W.group)) <= 0) return 'El curso seleccionado ya no tiene cupos. Elige otro.'; }
+    if (step === 4) {
+      W.pago = { valor: Math.max(0, +val('pg-valor') || 0), metodo: val('pg-metodo'), estado: val('pg-estado') }; W.accept = $('accept').checked;
+      if (!W.pago.valor) return 'Ingresa el valor de la matrícula.';
+      if (!W.accept) return 'El acudiente debe aceptar el manual de convivencia para guardar.';
+    }
+    return '';
+  }
+  function saveEnrollment() {
+    var err = capture(4); if (err) return showErr(err);
+    var g = groupByName(W.group); if (free(g) <= 0) return showErr('El curso se llenó mientras confirmabas. Vuelve al paso 3 y elige otro.');
+    var s = W.student;
+    if (!students.some(function (x) { return x.id === s.id; })) { s.acu = W.acu; students.unshift(s); }
+    var e = { code: nextCode(), studentId: s.id, student: s.nombre, doc: s.doc, docType: s.tipoDoc, course: W.group, guardian: W.acu.nombre, parentesco: W.acu.par, phone: W.acu.tel, email: W.acu.mail, prevGrade: s.prevGrade, prevState: s.prevState, docs: JSON.parse(JSON.stringify(W.docs)), pago: W.pago, obs: W.obs, fecha: now().split(' ')[0], history: [{ t: now(), text: 'Matrícula creada en ' + W.group }] };
+    e.status = calcStatus(e); if (e.status === 'Legalizada') e.history.push({ t: now(), text: 'Matrícula legalizada' });
+    enrollments.unshift(e); persist(); W.done = e; renderStats(); renderWizard();
+  }
+  function receiptText(e) {
+    return ['SCHOOL MAX · Comprobante de matrícula 2026', 'Código: ' + e.code, 'Fecha: ' + e.fecha, 'Estudiante: ' + e.student + ' (' + e.docType + ' ' + e.doc + ')', 'Curso: ' + e.course, 'Acudiente: ' + e.guardian + ' · ' + e.phone, 'Documentos: ' + docsDone(e) + '/' + DOCS.length, 'Pago: ' + money(e.pago.valor) + ' · ' + e.pago.metodo + ' · ' + e.pago.estado, 'Estado: ' + e.status].join('\n');
+  }
+  function receiptView(e) {
+    var m = missingOf(e.docs, e.pago.estado);
+    var rows = [['Estudiante', e.student], ['Documento', e.docType + ' ' + e.doc], ['Curso', e.course], ['Acudiente', e.guardian + ' · ' + e.phone], ['Documentos', docsDone(e) + ' de ' + DOCS.length], ['Pago', money(e.pago.valor) + ' · ' + e.pago.metodo + ' · ' + e.pago.estado], ['Fecha', e.fecha]];
+    return '<div class="max-w-2xl mx-auto flex flex-col items-center gap-gutter-md text-center"><span class="w-14 h-14 rounded-full bg-success-container text-success flex items-center justify-center"><span class="material-symbols-outlined text-[32px]">check_circle</span></span>' +
+      '<div><h2 class="font-headline text-headline-sm text-on-surface">Matrícula guardada</h2><p class="font-body text-body-md text-on-surface-variant">Código <strong class="tabular-nums text-on-surface">' + esc(e.code) + '</strong> · ' + chip(e.status) + '</p></div>' +
+      '<dl class="w-full text-left rounded border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm">' + rows.map(function (r) { return '<div class="flex justify-between gap-gutter-md"><dt class="font-body text-body-md text-on-surface-variant">' + r[0] + '</dt><dd class="font-title text-title-sm text-on-surface text-right">' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
+      (m.length ? '<p class="font-body text-body-md text-on-warning-container bg-warning-container rounded px-gutter-md py-gutter-sm w-full text-left">Para legalizarla falta: ' + esc(m.join(', ')) + '. Actualízalo desde la ficha en el listado.</p>' : '') + '</div>';
+  }
+
+  $('wizard-body').addEventListener('input', function (ev) {
+    if (ev.target.id === 'stu-search') fillResults();
+    if (W.step === 4 && (ev.target.id === 'pg-estado')) updateOutcome();
+  });
+  $('wizard-body').addEventListener('change', function (ev) { if (ev.target.id === 'pg-estado') updateOutcome(); });
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-act]'); if (!b || !$('view-nueva').contains(b)) return;
+    var act = b.dataset.act;
+    if (act === 'pick-student') { W.student = students.filter(function (s) { return s.id === b.dataset.id; })[0]; W.isNew = false; W.acu = null; var q = $('stu-search').value; renderWizard(); $('stu-search').value = q; fillResults(); showErr(''); }
+    else if (act === 'toggle-new') { W.isNew = !W.isNew; W.student = null; renderWizard(); }
+    else if (act === 'pick-group') { W.group = b.dataset.name; renderWizard(); }
+    else if (act === 'next') { var er = capture(W.step); if (er) return showErr(er); if (W.step === 1 && !W.isNew) { W.acu = W.acu || null; } W.step++; renderWizard(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    else if (act === 'back') { if (W.step === 2) capture(2); if (W.step === 4) capture4Soft(); W.step--; renderWizard(); }
+    else if (act === 'goto') { var t = +b.dataset.step; if (W.step === 2) capture(2); W.step = t; renderWizard(); }
+    else if (act === 'save') saveEnrollment();
+    else if (act === 'restart') { resetWizard(); renderWizard(); }
+    else if (act === 'go-list') setTab('listado');
+    else if (act === 'copy-receipt') copyText(receiptText(W.done)).then(function (ok) { SM.toast(ok ? 'Comprobante copiado al portapapeles.' : 'No se pudo copiar. Selecciona el texto manualmente.', ok ? 'ok' : 'err'); });
+  });
+  function capture4Soft() { if (!$('pg-valor')) return; W.pago = { valor: +val('pg-valor') || W.pago.valor, metodo: val('pg-metodo'), estado: val('pg-estado') }; W.accept = $('accept').checked; }
+
+  /* ---------- Listado ---------- */
+  var L = { q: '', group: '', status: 'Todas', page: 1 }, PER = 8;
+  (function initFilters() {
+    $('enroll-group').innerHTML = '<option value="">Todos los cursos</option>' + GROUPS.map(function (g) { return '<option value="' + esc(g.name) + '">' + esc(g.name) + '</option>'; }).join('');
+    $('enroll-search').addEventListener('input', function (e) { L.q = e.target.value.toLowerCase(); L.page = 1; renderList(); });
+    $('enroll-group').addEventListener('change', function (e) { L.group = e.target.value; L.page = 1; renderList(); });
+    $('btn-csv').addEventListener('click', function () {
+      var rows = [['Código', 'Estudiante', 'Documento', 'Curso', 'Acudiente', 'Teléfono', 'Documentos', 'Pago', 'Estado', 'Fecha']].concat(enrollments.map(function (e) { return [e.code, e.student, e.doc, e.course, e.guardian, e.phone, docsDone(e) + '/' + DOCS.length, e.pago.estado, e.status, e.fecha]; }));
+      copyText(rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\n')).then(function (ok) { SM.toast(ok ? 'CSV copiado. Pégalo en Excel u otra hoja de cálculo.' : 'No se pudo copiar el CSV.', ok ? 'ok' : 'err'); });
+    });
+    $('status-chips').addEventListener('click', function (e) { var b = e.target.closest('[data-st]'); if (b) { L.status = b.dataset.st; L.page = 1; renderList(); } });
+    var hs = document.querySelector('header input[type=search]');
+    if (hs) { hs.id = 'top-search'; hs.addEventListener('keydown', function (e) { if (e.key === 'Enter') { L.q = hs.value.toLowerCase(); $('enroll-search').value = hs.value; L.page = 1; setTab('listado'); } }); }
+  })();
+  function filtered() {
+    return enrollments.filter(function (e) {
+      return (L.status === 'Todas' || e.status === L.status) && (!L.group || e.course === L.group) &&
+        (!L.q || (e.student + ' ' + e.code + ' ' + e.doc + ' ' + e.guardian).toLowerCase().indexOf(L.q) >= 0);
+    });
+  }
+  function renderList() {
+    $('status-chips').innerHTML = ['Todas', 'Legalizada', 'Pendiente', 'Anulada'].map(function (s) {
+      var n = s === 'Todas' ? enrollments.length : enrollments.filter(function (e) { return e.status === s; }).length, on = L.status === s;
+      return '<button type="button" data-st="' + s + '" class="px-gutter-md py-gutter-xs rounded-full font-label text-label-md border ' + (on ? 'bg-primary text-on-primary border-primary' : 'border-outline-variant text-on-surface-variant hover:bg-surface-container-low') + '">' + s + ' <span class="tabular-nums opacity-80">' + n + '</span></button>';
+    }).join('');
+    var list = filtered(), pages = Math.max(1, Math.ceil(list.length / PER)); if (L.page > pages) L.page = pages;
+    var slice = list.slice((L.page - 1) * PER, L.page * PER);
+    $('enroll-tbody').innerHTML = slice.length ? slice.map(function (e) {
+      var d = docsDone(e), pct = Math.round(d / DOCS.length * 100), pg = e.pago.estado === 'Pagado';
+      return '<tr class="hover:bg-surface-container-low cursor-pointer" data-open="' + esc(e.code) + '">' +
+        '<td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">' + esc(e.code) + '</td>' +
+        '<td class="px-gutter-md py-gutter-md"><div class="font-title text-title-sm text-on-surface">' + esc(e.student) + '</div><div class="font-body text-body-sm text-on-surface-variant tabular-nums">' + esc(e.docType) + ' ' + esc(e.doc || 's/n') + '</div></td>' +
+        '<td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">' + esc(e.course) + '</td>' +
+        '<td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">' + esc(e.guardian || '—') + '</td>' +
+        '<td class="px-gutter-md py-gutter-md"><div class="flex items-center gap-gutter-xs"><span class="w-16 h-1.5 rounded-full bg-surface-container-high overflow-hidden"><span class="block h-full ' + (d === DOCS.length ? 'bg-success' : 'bg-warning') + '" style="width:' + pct + '%"></span></span><span class="font-label text-label-md tabular-nums text-on-surface-variant">' + d + '/' + DOCS.length + '</span></div></td>' +
+        '<td class="px-gutter-md py-gutter-md"><span class="font-label text-label-md ' + (pg ? 'text-success' : 'text-warning') + '">' + esc(e.pago.estado) + '</span></td>' +
+        '<td class="px-gutter-md py-gutter-md">' + chip(e.status) + '</td>' +
+        '<td class="px-gutter-md py-gutter-md text-right whitespace-nowrap"><button type="button" data-open="' + esc(e.code) + '" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded border border-outline-variant text-on-surface hover:bg-surface-container-high font-label text-label-md" aria-label="Abrir ficha de ' + esc(e.student) + '"><span class="material-symbols-outlined text-[16px]">visibility</span>Ficha</button></td></tr>';
+    }).join('') : '<tr><td colspan="8" class="px-gutter-lg py-section text-center"><div class="font-title text-title-md text-on-surface">No hay matrículas con estos filtros</div><p class="font-body text-body-md text-on-surface-variant mt-1">Cambia la búsqueda o registra una nueva matrícula.</p><button type="button" id="empty-new" class="mt-gutter-md px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg">Nueva matrícula</button></td></tr>';
+    var en = $('empty-new'); if (en) en.addEventListener('click', function () { setTab('nueva'); });
+    $('pager').innerHTML = '<span class="tabular-nums">' + (list.length ? ((L.page - 1) * PER + 1) + '–' + Math.min(L.page * PER, list.length) : 0) + ' de ' + list.length + ' matrículas</span><div class="flex items-center gap-gutter-xs"><button type="button" id="pg-prev" ' + (L.page <= 1 ? 'disabled' : '') + ' class="px-gutter-md py-gutter-xs rounded border border-outline-variant font-label text-label-md disabled:opacity-40 hover:bg-surface-container-low">Anterior</button><span class="tabular-nums px-gutter-sm">Página ' + L.page + ' de ' + pages + '</span><button type="button" id="pg-next" ' + (L.page >= pages ? 'disabled' : '') + ' class="px-gutter-md py-gutter-xs rounded border border-outline-variant font-label text-label-md disabled:opacity-40 hover:bg-surface-container-low">Siguiente</button></div>';
+    $('pg-prev').onclick = function () { L.page--; renderList(); }; $('pg-next').onclick = function () { L.page++; renderList(); };
+  }
+  $('enroll-tbody').addEventListener('click', function (e) { var r = e.target.closest('[data-open]'); if (r) openDrawer(r.dataset.open); });
+
+  /* ---------- Cupos ---------- */
+  function renderCupos() {
+    $('cupos-grid').innerHTML = GROUPS.map(function (g) {
+      var occ = occupied(g), f = g.cap - occ, pct = Math.min(100, Math.round(occ / g.cap * 100)), full = f <= 0;
+      var bar = full ? 'bg-error' : pct >= 90 ? 'bg-warning' : 'bg-primary';
+      var ens = enrollments.filter(function (e) { return e.course === g.name && e.status !== 'Anulada'; });
+      return '<article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md"><header class="flex items-start justify-between gap-gutter-sm"><div><h3 class="font-headline text-title-lg text-on-surface">' + esc(g.name) + '</h3><p class="font-body text-body-sm text-on-surface-variant">Jornada ' + esc(g.jornada) + ' · Aula ' + esc(g.aula) + '<br>' + esc(g.director) + '</p></div><span class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-md ' + (full ? 'bg-error-container text-on-error-container' : pct >= 90 ? 'bg-warning-container text-on-warning-container' : 'bg-success-container text-on-success-container') + '">' + (full ? 'Completo' : f + ' libres') + '</span></header>' +
+        '<div class="flex flex-col gap-1"><div class="h-2.5 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full ' + bar + '" style="width:' + pct + '%"></div></div><span class="font-label text-label-md text-on-surface-variant tabular-nums">' + occ + ' de ' + g.cap + ' cupos ocupados (' + pct + '%)</span></div>' +
+        '<div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-on-surface-variant uppercase">Matriculados desde la plataforma (' + ens.length + ')</span>' + (ens.length ? '<div class="flex flex-wrap gap-gutter-xs">' + ens.slice(0, 6).map(function (e) { return '<button type="button" data-open="' + esc(e.code) + '" class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-on-surface font-label text-label-md hover:bg-primary-container">' + esc(e.student) + '</button>'; }).join('') + (ens.length > 6 ? '<span class="font-label text-label-md text-on-surface-variant">+' + (ens.length - 6) + ' más</span>' : '') + '</div>' : '<span class="font-body text-body-sm text-on-surface-variant">Aún no hay matrículas nuevas en este curso.</span>') + '</div>' +
+        '<footer class="pt-gutter-sm border-t border-outline-variant"><button type="button" ' + (full ? 'disabled' : 'data-enroll-here="' + esc(g.name) + '"') + ' class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover disabled:opacity-40 disabled:cursor-not-allowed"><span class="material-symbols-outlined text-[16px]">person_add</span>Matricular aquí</button></footer></article>';
+    }).join('');
+  }
+  $('cupos-grid').addEventListener('click', function (e) {
+    var o = e.target.closest('[data-open]'); if (o) return openDrawer(o.dataset.open);
+    var h = e.target.closest('[data-enroll-here]'); if (h) { resetWizard(h.dataset.enrollHere); renderWizard(); setTab('nueva'); SM.toast('Elige el estudiante; el curso ' + h.dataset.enrollHere + ' quedó preseleccionado.'); }
+  });
+
+  /* ---------- Ficha (panel lateral) ---------- */
+  var D = { code: null, confirm: null };
+  function drawerEnrollment() { return enrollments.filter(function (e) { return e.code === D.code; })[0]; }
+  function openDrawer(code) { D.code = code; D.confirm = null; $('dr-error').classList.add('hidden'); renderDrawer(); $('drawer-wrap').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+  function closeDrawer() { $('drawer-wrap').classList.add('hidden'); document.body.style.overflow = ''; D.code = null; }
+  $('drawer-backdrop').addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && D.code) closeDrawer(); });
+  function drErr(m) { var p = $('dr-error'); if (!m) { p.classList.add('hidden'); return; } p.textContent = m; p.classList.remove('hidden'); }
+
+  function renderDrawer() {
+    var e = drawerEnrollment(); if (!e) return;
+    var anul = e.status === 'Anulada';
+    $('dr-head').innerHTML = '<div><span class="font-label text-label-sm text-primary uppercase tabular-nums">' + esc(e.code) + '</span><h2 class="font-headline text-title-lg text-on-surface">' + esc(e.student) + '</h2><div class="mt-1">' + chip(e.status) + '</div></div><button type="button" id="dr-close" aria-label="Cerrar ficha" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined text-[22px]">close</span></button>';
+    $('dr-close').onclick = closeDrawer;
+    var dis = anul ? ' disabled' : '';
+    $('dr-body').innerHTML =
+      (anul ? '<div class="p-gutter-md rounded bg-error-container text-on-error-container font-body text-body-md">Matrícula anulada. Libera un cupo en ' + esc(e.course) + '. Puedes reactivarla si el curso aún tiene cupos.</div>' : '') +
+      '<section class="flex flex-col gap-gutter-sm"><h3 class="font-title text-title-md text-on-surface">Estudiante</h3><dl class="grid grid-cols-2 gap-gutter-sm">' +
+      [['Documento', e.docType + ' ' + (e.doc || 's/n')], ['Último grado', e.prevGrade || '—'], ['Estado previo', e.prevState || '—'], ['Fecha de matrícula', e.fecha]].map(function (r) { return '<div><dt class="font-label text-label-sm text-on-surface-variant uppercase">' + r[0] + '</dt><dd class="font-body text-body-md text-on-surface tabular-nums">' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl></section>' +
+      '<section class="flex flex-col gap-gutter-sm"><h3 class="font-title text-title-md text-on-surface">Curso</h3><label><select id="dr-course" ' + dis + ' class="' + inputCls + '">' + GROUPS.map(function (g) { var f = free(g); return '<option value="' + esc(g.name) + '"' + (g.name === e.course ? ' selected' : '') + (f <= 0 && g.name !== e.course ? ' disabled' : '') + '>' + esc(g.name) + ' · ' + g.jornada + (f <= 0 && g.name !== e.course ? ' (sin cupos)' : ' (' + f + ' libres)') + '</option>'; }).join('') + '</select></label></section>' +
+      '<section class="flex flex-col gap-gutter-sm"><h3 class="font-title text-title-md text-on-surface">Acudiente</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">' +
+      field('dr-guardian', 'Nombre', e.guardian) + select('dr-par', 'Parentesco', ['Madre', 'Padre', 'Abuelo(a)', 'Tío(a)', 'Tutor legal'], e.parentesco) + field('dr-phone', 'Teléfono', e.phone, { type: 'tel' }) + field('dr-email', 'Correo', e.email, { type: 'email' }) + '</div></section>' +
+      '<section class="flex flex-col gap-gutter-sm"><h3 class="font-title text-title-md text-on-surface">Documentos (<span class="tabular-nums">' + docsDone(e) + '/' + DOCS.length + '</span>)</h3>' + DOCS.map(function (d) { return '<label class="flex items-center gap-gutter-sm p-gutter-sm rounded border border-outline-variant cursor-pointer hover:bg-surface-container-low"><input type="checkbox" id="dr-doc-' + d[0] + '" ' + (e.docs[d[0]] ? 'checked' : '') + dis + ' class="rounded border-outline text-primary focus:ring-primary"><span class="font-body text-body-md text-on-surface">' + d[1] + '</span></label>'; }).join('') + '</section>' +
+      '<section class="flex flex-col gap-gutter-sm"><h3 class="font-title text-title-md text-on-surface">Pago de matrícula</h3><div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">' + field('dr-valor', 'Valor (COP)', e.pago.valor, { type: 'number' }) + select('dr-metodo', 'Método', ['Transferencia', 'Efectivo', 'PSE', 'Tarjeta'], e.pago.metodo) + select('dr-pago', 'Estado', ['Pendiente', 'Pagado'], e.pago.estado) + '</div></section>' +
+      '<label class="flex flex-col gap-gutter-xs"><span class="font-title text-title-md text-on-surface">Observaciones</span><textarea id="dr-obs" rows="2" ' + dis + ' class="' + inputCls + '">' + esc(e.obs) + '</textarea></label>' +
+      '<section class="flex flex-col gap-gutter-sm"><h3 class="font-title text-title-md text-on-surface">Historial</h3><ol class="flex flex-col gap-gutter-sm border-l-2 border-outline-variant pl-gutter-md">' + e.history.slice().reverse().map(function (h) { return '<li class="relative"><span class="absolute -left-[22px] top-1.5 w-2 h-2 rounded-full bg-primary"></span><span class="font-body text-body-md text-on-surface">' + esc(h.text) + '</span><br><span class="font-body text-body-sm text-on-surface-variant tabular-nums">' + esc(h.t) + '</span></li>'; }).join('') + '</ol></section>';
+    renderDrawerFoot();
+  }
+  function renderDrawerFoot() {
+    var e = drawerEnrollment(), anul = e.status === 'Anulada', f = $('dr-foot');
+    if (D.confirm) {
+      var txt = D.confirm === 'eliminar' ? '¿Eliminar definitivamente esta matrícula?' : D.confirm === 'anular' ? '¿Anular la matrícula y liberar el cupo?' : '¿Reactivar la matrícula?';
+      f.innerHTML = '<span class="font-title text-title-sm text-on-surface">' + txt + '</span><div class="flex gap-gutter-sm"><button type="button" data-dr="cancel-confirm" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest font-label text-label-lg">Cancelar</button><button type="button" data-dr="do-confirm" class="px-gutter-lg py-gutter-sm rounded ' + (D.confirm === 'reactivar' ? 'bg-primary text-on-primary' : 'bg-error text-on-error') + ' font-label text-label-lg">Sí, ' + D.confirm + '</button></div>'; return;
+    }
+    f.innerHTML = '<div class="flex gap-gutter-xs">' + (anul ? '<button type="button" data-dr="ask-reactivar" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest font-label text-label-md hover:bg-surface-container-high">Reactivar</button>' : '<button type="button" data-dr="ask-anular" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-warning font-label text-label-md hover:bg-warning-container">Anular</button>') + '<button type="button" data-dr="ask-eliminar" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-error font-label text-label-md hover:bg-error-container">Eliminar</button></div>' +
+      '<div class="flex gap-gutter-sm"><button type="button" data-dr="copy" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest font-label text-label-lg hover:bg-surface-container-high" title="Copiar comprobante"><span class="material-symbols-outlined text-[18px] align-middle">content_copy</span></button>' + (anul ? '' : '<button type="button" data-dr="save" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover">Guardar cambios</button>') + '</div>';
+  }
+  $('dr-foot').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-dr]'); if (!b) return; var a = b.dataset.dr, e = drawerEnrollment(); drErr('');
+    if (a.indexOf('ask-') === 0) { D.confirm = a.slice(4); renderDrawerFoot(); }
+    else if (a === 'cancel-confirm') { D.confirm = null; renderDrawerFoot(); }
+    else if (a === 'copy') copyText(receiptText(e)).then(function (ok) { SM.toast(ok ? 'Comprobante copiado.' : 'No se pudo copiar.', ok ? 'ok' : 'err'); });
+    else if (a === 'do-confirm') {
+      if (D.confirm === 'eliminar') { enrollments = enrollments.filter(function (x) { return x.code !== e.code; }); persist(); closeDrawer(); SM.toast('Matrícula ' + e.code + ' eliminada.', 'ok'); }
+      else if (D.confirm === 'anular') { e.status = 'Anulada'; e.history.push({ t: now(), text: 'Matrícula anulada' }); persist(); D.confirm = null; SM.toast('Matrícula anulada. El cupo quedó libre.', 'ok'); renderDrawer(); }
+      else { var g = groupByName(e.course); if (g && free(g) <= 0) { D.confirm = null; renderDrawerFoot(); return drErr('No se puede reactivar: ' + e.course + ' no tiene cupos.'); } e.status = 'Pendiente'; e.status = calcStatus(e); e.history.push({ t: now(), text: 'Matrícula reactivada' }); persist(); D.confirm = null; renderDrawer(); }
+      refresh();
+    }
+    else if (a === 'save') saveDrawer();
+  });
+  function saveDrawer() {
+    var e = drawerEnrollment(), ch = [];
+    var g = val('dr-guardian'), ph = val('dr-phone'), em = val('dr-email'), course = val('dr-course');
+    if (g.split(' ').length < 2) return drErr('Escribe el nombre completo del acudiente.');
+    if (!/^\d{7,10}$/.test(ph.replace(/\s/g, ''))) return drErr('El teléfono debe tener entre 7 y 10 dígitos.');
+    if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return drErr('El correo no es válido.');
+    var valor = +val('dr-valor') || 0; if (!valor) return drErr('Ingresa el valor de la matrícula.');
+    if (course !== e.course) { var ng = groupByName(course); if (free(ng) <= 0) return drErr('El curso ' + course + ' no tiene cupos.'); ch.push('Curso: ' + e.course + ' → ' + course); e.course = course; }
+    var before = docsDone(e); DOCS.forEach(function (d) { e.docs[d[0]] = $('dr-doc-' + d[0]).checked; }); if (docsDone(e) !== before) ch.push('Documentos: ' + docsDone(e) + '/' + DOCS.length);
+    var np = { valor: valor, metodo: val('dr-metodo'), estado: val('dr-pago') }; if (np.estado !== e.pago.estado) ch.push('Pago: ' + np.estado); e.pago = np;
+    if (g !== e.guardian || ph !== e.phone || em !== e.email) ch.push('Datos del acudiente actualizados');
+    e.guardian = g; e.phone = ph; e.email = em; e.parentesco = val('dr-par'); e.obs = val('dr-obs');
+    var old = e.status; e.status = calcStatus(e); if (e.status !== old) ch.push('Estado: ' + e.status);
+    if (ch.length) e.history.push({ t: now(), text: ch.join(' · ') });
+    persist(); renderDrawer(); refresh(); SM.toast(ch.length ? 'Cambios guardados.' : 'No había cambios por guardar.', 'ok');
+  }
+  document.addEventListener('click', function (ev) { var o = ev.target.closest('#view-cupos [data-open]'); });
+
+  function refresh() { renderStats(); if (tab === 'listado') renderList(); if (tab === 'cupos') renderCupos(); if (tab === 'nueva' && !W.done && W.step === 3) renderWizard(); }
+
+  /* ---------- Inicio ---------- */
+  renderStats(); renderWizard(); setTab('nueva');
+})();
+
+  </script>
+</body></html>
