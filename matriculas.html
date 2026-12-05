@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matrículas | School Max</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="matriculas.js" defer></script>
+</head>
+<body>
+  <main class="matricula-app">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">GESTIÓN ACADÉMICA</p>
+        <h1>Matrículas</h1>
+        <p class="subtitle">Registro y control de matrículas 2026</p>
+      </div>
+        <div class="header-actions">
+        <div class="theme-switcher" aria-label="Cambiar tema">
+          <button type="button" class="theme-btn active" data-theme="light" aria-label="Modo claro">☀ Claro</button>
+          <button type="button" class="theme-btn" data-theme="dark" aria-label="Modo oscuro">☾ Oscuro</button>
+        </div>
+        <button type="button" id="btn-nueva-matricula" class="btn btn-primary">+ Nueva matrícula</button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Herramientas de búsqueda">
+      <label class="search-field"><span>Buscar</span><input id="search-mat" type="search" placeholder="Nombre, documento o radicado"></label>
+      <label><span>Curso</span>
+        <select id="filter-curso-mat">
+          <option value="">Todos los cursos</option>
+          <option value="6° - A">6° - A</option>
+          <option value="8° - A">8° - A</option>
+          <option value="9° - B">9° - B</option>
+          <option value="10° - A">10° - A</option>
+          <option value="11° - A">11° - A</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="table-card" aria-label="Listado de matrículas">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Radicado</th><th>Estudiante</th><th>Documento</th><th>Curso</th><th>Acudiente</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="mat-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="mat-dialog">
+    <form id="mat-form">
+      <header class="dialog-header">
+        <div><p class="eyebrow">MATRÍCULA</p><h2 id="dialog-title">Nueva matrícula</h2></div>
+        <button type="button" id="btn-cerrar" class="icon-btn" aria-label="Cerrar">×</button>
+      </header>
+      <input type="hidden" id="m-id">
+      <fieldset><legend>Datos del estudiante</legend><div class="form-grid">
+        <label>Nombres *<input id="m-nombres" type="text" required></label>
+        <label>Apellidos *<input id="m-apellidos" type="text" required></label>
+        <label>Número de documento *<input id="m-doc" type="text" required></label>
+        <label>Fecha de nacimiento *<input id="m-fnac" type="date" value="2014-05-12" required></label>
+        <label class="full">Dirección<input id="m-dir" type="text"></label>
+      </div></fieldset>
+      <fieldset><legend>Información académica</legend><div class="form-grid">
+        <label>Curso<select id="m-curso"><option value="6° - A">6° - A</option><option value="8° - A">8° - A</option><option value="9° - B">9° - B</option><option value="10° - A">10° - A</option><option value="11° - A">11° - A</option></select></label>
+        <label>Estado<select id="m-estado"><option value="Activo">Activo</option><option value="Pendiente">Pendiente</option><option value="Retirado">Retirado</option></select></label>
+      </div></fieldset>
+      <fieldset><legend>Acudiente</legend><div class="form-grid">
+        <label>Nombre del acudiente *<input id="m-acudiente" type="text" required></label>
+        <label>Parentesco<select id="m-parentesco"><option value="Madre">Madre</option><option value="Padre">Padre</option><option value="Tutor Legal">Tutor Legal</option></select></label>
+      </div></fieldset>
+      <footer class="dialog-actions"><button type="button" id="btn-cancelar" class="btn btn-secondary">Cancelar</button><button type="submit" class="btn btn-primary">Guardar matrícula</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>
